@@ -176,7 +176,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 0 44px;colo
     <div class="steps">
       <div class="step"><div class="no">1</div><div class="body">浏览器安装脚本管理器：<b>Tampermonkey</b>、<b>Violentmonkey</b> 或 <b>ScriptCat（脚本猫）</b> 均可。</div></div>
       <div class="step"><div class="no">2</div><div class="body">点击下面的 Raw 直链，脚本管理器会自动弹出确认页，点<b>安装</b>。</div></div>
-      <div class="step"><div class="no">3</div><div class="body">脚本头部已写入 <code class="inline">@updateURL</code> / <code class="inline">@downloadURL</code>；之后版本号递增时管理器会自动检查更新。旧副本请用 Raw 直链<b>重装一次</b>以启用自动更新。</div></div>
+      <div class="step"><div class="no">3</div><div class="body">以后有新版本，脚本管理器会<b>自动提示更新</b>。装过旧版的话，请用上面的 Raw 直链<b>重装一次</b>；如果列表里出现两条同名脚本，删掉旧的那条即可。</div></div>
     </div>
 
     <table class="tbl">
@@ -195,13 +195,6 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 0 44px;colo
       </tbody>
     </table>
 
-    <div class="callout info"><span class="ico">🔄</span><span><b>脚本标识已更新。</b>头部 <code class="inline">@namespace</code> 已从默认的 <code class="inline">http://tampermonkey.net/</code> 改为项目地址。管理器会把新脚本当作独立脚本，重装后如果列表里出现两条，删掉旧的那条即可。</span></div>
-
-    <div class="codeblock"><span class="cap">脚本头部（WebOffice 示例）</span>// @namespace    https://github.com/CZY1326/preview-pdf-downloader
-// @version      2.2.5
-// @updateURL    https://raw.githubusercontent.com/CZY1326/preview-pdf-downloader/main/WebOffice-PDF-Exporter.user.js
-// @downloadURL  https://raw.githubusercontent.com/CZY1326/preview-pdf-downloader/main/WebOffice-PDF-Exporter.user.js
-// @supportURL   https://github.com/CZY1326/preview-pdf-downloader/issues</div>
   </section>
 
   <!-- 使用流程 -->
@@ -240,7 +233,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 0 44px;colo
       <div class="qa"><div class="q"><span class="mark">Q</span><span>Word 从首页下载只识别一页？</span></div>
         <div class="a">Word 正文是懒渲染的 SVG。必须从第一页手动滚到最后一页，让每一页都渲染出来，再点「抓取页面」；从末页直接抓只能拿到已渲染的页。</div></div>
       <div class="qa"><div class="q"><span class="mark">Q</span><span>新版本会自动更新吗？</span></div>
-        <div class="a">脚本头部已写入更新地址。在<b>从 Raw 直链安装</b>的前提下，只要脚本管理器的「检查更新」开着，版本号递增后就会自动提示或更新。旧副本需先用 Raw 直链重装一次。</div></div>
+        <div class="a">脚本已配置自动更新。在<b>从 Raw 直链安装</b>的前提下，只要脚本管理器的「检查更新」开着，以后会自动提示或更新。旧副本需先用 Raw 直链重装一次。</div></div>
       <div class="qa"><div class="q"><span class="mark">Q</span><span>文件名怎么定？</span></div>
         <div class="a">在面板「文件名」输入框里填即可，默认取文档标题。Windows 非法字符会自动替换，最终保存为 <b>文件名.pdf</b>，不带时间戳。</div></div>
       <div class="qa"><div class="q"><span class="mark">Q</span><span>会上传我的文档吗？</span></div>
