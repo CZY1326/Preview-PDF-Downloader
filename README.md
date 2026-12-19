@@ -19,7 +19,9 @@
 | **WebOffice 预览导出 PDF** | Tampermonkey / Violentmonkey / ScriptCat | 抓取 WebOffice 内部渲染的 SVG 整页，导出横版 PPT 或竖版 A4 Word |
 | **通用网页预览 PDF 下载** | Tampermonkey / Violentmonkey / ScriptCat | 扫描页面中的分页大图，导出 PDF 或打包原图 ZIP |
 
-当前版本：**v1.0.0**（两个脚本版本号已统一）
+当前版本：**v1.0.1**（两个脚本版本号已统一）
+
+脚本名称与描述自带简体中文 / 英文两套，脚本管理器会按其语言设置自动显示；网页内操作面板的语言不受影响。
 
 ---
 
@@ -83,14 +85,14 @@
 
 若希望关闭自动更新，可在脚本管理器里关闭该脚本的「检查更新」，或管理器设置中把检查间隔设为「从不」。
 
-> 注意：v1.0.0 为统一后的版本号。从更高版本（如 2.2.x）降级不会触发自动更新，请用 Raw 直链重装一次。若脚本列表出现两条，删掉旧的那条。
+> 注意：v1.0.1 为统一后的版本号。从更高版本（如 2.2.x）降级不会触发自动更新，请用 Raw 直链重装一次。若脚本列表出现两条，删掉旧的那条。
 
 ---
 
 ## 常见问题
 
 **Q：检测到 PPT 但显示 0 页？**  
-先滚完全文；再确认版本 ≥ v1.0.0（已修复 16:9 宽屏识别）。可点面板「诊断详情」查看 `viewBox` 分布。
+先滚完全文；再确认版本 ≥ v1.0.1（已修复 16:9 宽屏识别）。可点面板「诊断详情」查看 `viewBox` 分布。
 
 **Q：Word 从首页下载只识别一页？**  
 Word 正文是懒渲染的 SVG，必须从第一页滚到最后一页让每页渲染出来，再点「抓取页面」。
@@ -124,7 +126,9 @@ Two independent userscripts that export paginated web previews into a single PDF
 | **WebOffice Preview → PDF** | Tampermonkey / Violentmonkey / ScriptCat | Grabs full-page SVGs rendered inside WebOffice; exports landscape PPT or portrait A4 Word |
 | **Generic Preview → PDF** | Tampermonkey / Violentmonkey / ScriptCat | Scans paginated large images on a page; exports PDF or zips the original images |
 
-Current version: **v1.0.0** (both scripts share the same version number)
+Current version: **v1.0.1** (both scripts share the same version number)
+
+Script names and descriptions ship with both Simplified Chinese and English variants; the userscript manager picks one according to its language setting. The in-page panel is not affected.
 
 ---
 
@@ -188,14 +192,14 @@ Both scripts declare update URLs pointing to the Raw links above:
 
 To disable auto-update, turn off "check for updates" for the script, or set the manager's check interval to "never".
 
-> Note: v1.0.0 is the unified version number. Downgrading from a higher version (e.g. 2.2.x) will not trigger auto-update — reinstall once from the Raw link. If two entries appear in the script list, delete the old one.
+> Note: v1.0.1 is the unified version number. Downgrading from a higher version (e.g. 2.2.x) will not trigger auto-update — reinstall once from the Raw link. If two entries appear in the script list, delete the old one.
 
 ---
 
 ### FAQ
 
 **Q: PPT detected but 0 pages?**  
-Scroll the whole document first; then confirm version ≥ v1.0.0 (16:9 wide-screen detection is fixed). Use the panel's "diagnostics" to inspect `viewBox` values.
+Scroll the whole document first; then confirm version ≥ v1.0.1 (16:9 wide-screen detection is fixed). Use the panel's "diagnostics" to inspect `viewBox` values.
 
 **Q: Word shows only one page from the first page?**  
 Word body is lazily rendered SVG. Scroll from the first to the last page, then click "Grab pages".
