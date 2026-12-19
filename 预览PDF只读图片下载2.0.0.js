@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         网页预览PDF下载
 // @namespace    http://tampermonkey.net/
-// @version      2.0.1
+// @version      2.0.2
 // @description  一键提取网页分页图片，自动滚动预加载，多信号识别，失败重试，自定义文件名，在线预览。压缩并合成为PDF或原图ZIP打包下载。2.0.1：PDF/ZIP 增加零依赖内置写出——cdnjs 不可达导致 jsPDF/JSZip 未加载时不再报「组件未加载」，仍可正常导出（JPEG 直嵌 PDF、store 方式打包 ZIP）；启动横幅与界面徽标显示依赖状态。2.0.0：默认严格拦截 302，新增「单条 URL 级放行」，解决签名跳转图床整页缺失。
 // @author       CZY1326
 // @match        *://127.0.0.1:8099/*
@@ -16,6 +16,9 @@
 // @icon         https://cdn-icons-png.flaticon.com/512/337/337946.png
 // @grant        GM_xmlhttpRequest
 // @connect      *
+// @updateURL    https://raw.githubusercontent.com/CZY1326/preview-pdf-downloader/main/Preview-PDF-Downloader.user.js
+// @downloadURL  https://raw.githubusercontent.com/CZY1326/preview-pdf-downloader/main/Preview-PDF-Downloader.user.js
+// @supportURL   https://github.com/CZY1326/preview-pdf-downloader/issues
 // ==/UserScript==
 
 (function () {
@@ -76,7 +79,7 @@
     // 仅对失败项逐条放行：既不影响默认策略，也不给任意 URL 开口子。
     const REDIRECT_FOLLOW_ALLOWED = new Set();
     const REDIRECT_BLOCKED_HINT = /重定向|跳转/;
-    const SCRIPT_VERSION = '2.0.1';
+    const SCRIPT_VERSION = '2.0.2';
 
     // 运行时课件特征（用于 edu.cn 等宽 match 站点避免误注入）
     const COURSEWARE_HINT = /slide|page|ppt|courseware|课件|章节|预览|preview/i;

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         WebOffice 预览导出 PDF（PPT/Word 合一）
 // @namespace    http://tampermonkey.net/
-// @version      2.2.3
+// @version      2.2.4
 // @description  适用于嵌入阿里云 WebOffice 的预览页：自动识别 PPT(/office/p/) 或 Word(/office/w/)，优先按 iframe 地址判型；PPT 自动适配 4:3 / 16:9 宽屏 viewBox；走对应 SVG 整页抓取。诊断计数移到「诊断详情」按钮，不干扰正常状态栏。PPT 一次性批量抓全部缩略图，Word 后台累积手动滚过的页。抓取前请先把文档滚动一遍让末页渲染。缩略图墙预览确认后零依赖合成 PDF（横版 PPT / 竖版 A4 自动适配）。借鉴 CZY1326《网页预览PDF下载》的 PDF 写出与命名逻辑：图片等比居中不拉伸、自定义文件名、Windows 非法字符过滤、丢页上报。其他站点若也用 WebOffice，在 @match 加上其主站域名即可。
 // @author        CZY1326
 // @match        *://urc.hep.com.cn/app/preview*
@@ -10,6 +10,9 @@
 // 其他使用阿里云 WebOffice 的站点：按主站域名另加一行 @match（iframe 已由上面两条 aliyuncs.com 规则覆盖）
 // @grant        none
 // @run-at       document-idle
+// @updateURL    https://raw.githubusercontent.com/CZY1326/preview-pdf-downloader/main/WebOffice-PDF-Exporter.user.js
+// @downloadURL  https://raw.githubusercontent.com/CZY1326/preview-pdf-downloader/main/WebOffice-PDF-Exporter.user.js
+// @supportURL   https://github.com/CZY1326/preview-pdf-downloader/issues
 // ==/UserScript==
 
 (function () {
@@ -17,7 +20,7 @@
   const isIframe = /aliyuncs\.com/i.test(location.hostname);
 
   /* ============================ 命名与常量（借鉴旧脚本） ============================ */
-  const SCRIPT_VERSION = '2.2.3';
+  const SCRIPT_VERSION = '2.2.4';
   const DEFAULT_PREFIX_FALLBACK = 'WebOffice预览';
   const WINDOWS_RESERVED = /^(con|prn|aux|nul|com[1-9]|lpt[1-9])$/i;
   let detectedTitle = ''; // iframe 端回报的文档标题，用于推断默认文件名
