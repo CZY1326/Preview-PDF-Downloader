@@ -27,6 +27,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(247,248,252,.85);backdro
 .nav .links{display:flex;gap:16px;margin-left:auto;font-size:14px}
 .nav .links a{color:var(--ink-2)}
 .nav .links a:hover{color:var(--accent);text-decoration:none}
+.lang-btn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 14px;font-size:13px;cursor:pointer;color:var(--ink-2)}
+.lang-btn:hover{border-color:var(--accent);color:var(--accent)}
 
 /* hero */
 .hero{padding:72px 0 48px;text-align:center}
@@ -67,10 +69,6 @@ h2.sec .n{width:34px;height:34px;border-radius:10px;background:linear-gradient(1
 .step .body{color:var(--ink-2);font-size:15px}
 code.inline{background:#eef1ff;color:var(--accent);border-radius:6px;padding:1px 8px;font-family:var(--mono);font-size:13.5px}
 
-/* code block */
-.codeblock{position:relative;background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:18px 20px;font-family:var(--mono);font-size:14px;overflow-x:auto;margin-top:14px;white-space:pre}
-.codeblock .cap{position:absolute;top:10px;right:14px;font-size:11px;color:#6b7396;font-family:"Segoe UI",sans-serif}
-
 /* tables */
 table.tbl{width:100%;border-collapse:collapse;margin-top:20px;background:var(--card);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);font-size:15px}
 .tbl th{background:#eef1ff;color:var(--ink);text-align:left;padding:12px 16px;font-weight:700}
@@ -91,7 +89,6 @@ table.tbl{width:100%;border-collapse:collapse;margin-top:20px;background:var(--c
 /* callout */
 .callout{margin-top:20px;border-radius:12px;padding:16px 20px;font-size:15px;border:1px solid;display:flex;gap:12px}
 .callout .ico{flex:none;font-size:18px}
-.callout.info{background:#eef4ff;border-color:#c9d8ff;color:#2b4a9e}
 .callout.warn{background:#fdf6e7;border-color:#f3ddad;color:#8a5a00}
 
 footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 0 44px;color:var(--ink-3);font-size:14px;text-align:center}
@@ -109,13 +106,14 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 0 44px;colo
   <div class="wrap nav">
     <div class="brand"><span class="dot">PDF</span>Preview PDF Exporter</div>
     <div class="links">
-      <a href="#components">两个脚本</a>
-      <a href="#install">安装</a>
-      <a href="#usage">使用流程</a>
-      <a href="#sites">支持站点</a>
-      <a href="#faq">FAQ</a>
+      <a href="#components" data-zh="两个脚本" data-en="Scripts">两个脚本</a>
+      <a href="#install" data-zh="安装" data-en="Install">安装</a>
+      <a href="#usage" data-zh="使用流程" data-en="How to use">使用流程</a>
+      <a href="#sites" data-zh="支持站点" data-en="Supported sites">支持站点</a>
+      <a href="#faq" data-zh="FAQ" data-en="FAQ">FAQ</a>
       <a href="https://github.com/CZY1326/preview-pdf-downloader" target="_blank">GitHub ↗</a>
     </div>
+    <button class="lang-btn" id="langBtn">EN</button>
   </div>
 </header>
 
@@ -124,47 +122,59 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 0 44px;colo
   <!-- HERO -->
   <div class="hero">
     <h1><span class="grad">Preview PDF Exporter</span></h1>
-    <div class="sub">网页预览 PDF 导出中枢：WebOffice PPT / Word 与通用分页图片，本地抓取、零依赖合成 PDF</div>
+    <div class="sub" data-zh="网页预览 PDF 导出中枢：WebOffice PPT / Word 与通用分页图片，本地抓取、零依赖合成 PDF"
+         data-en="Web preview to PDF hub: WebOffice PPT / Word and generic paginated images, grabbed locally and composed into PDF with zero dependencies">
+      网页预览 PDF 导出中枢：WebOffice PPT / Word 与通用分页图片，本地抓取、零依赖合成 PDF</div>
     <div class="badges">
       <span class="badge">WebOffice PPT</span>
       <span class="badge">WebOffice Word</span>
-      <span class="badge">4:3 / 16:9 宽屏</span>
-      <span class="badge">A4 竖版</span>
-      <span class="badge">通用分页图片</span>
+      <span class="badge" data-zh="4:3 / 16:9 宽屏" data-en="4:3 / 16:9 widescreen">4:3 / 16:9 宽屏</span>
+      <span class="badge" data-zh="A4 竖版" data-en="A4 portrait">A4 竖版</span>
+      <span class="badge" data-zh="通用分页图片" data-en="Generic paginated images">通用分页图片</span>
       <span class="badge">Tampermonkey / Violentmonkey / ScriptCat</span>
-      <span class="badge">自动更新</span>
-      <span class="badge">全部本地运行</span>
+      <span class="badge" data-zh="自动更新" data-en="Auto-update">自动更新</span>
+      <span class="badge" data-zh="全部本地运行" data-en="Fully local">全部本地运行</span>
     </div>
     <div class="cta">
-      <a class="btn primary" href="#install">立即安装</a>
-      <a class="btn ghost" href="#usage">使用流程</a>
+      <a class="btn primary" href="#install" data-zh="立即安装" data-en="Install now">立即安装</a>
+      <a class="btn ghost" href="#usage" data-zh="使用流程" data-en="How to use">使用流程</a>
       <a class="btn ghost" href="https://github.com/CZY1326/preview-pdf-downloader" target="_blank">GitHub</a>
     </div>
   </div>
 
   <!-- 组件 -->
   <section id="components">
-    <h2 class="sec"><span class="n">📦</span><span>两个脚本</span></h2>
-    <div class="sec-sub">互不依赖，按需安装。都只做一件事：把预览里的分页内容变成一份 PDF。</div>
+    <h2 class="sec"><span class="n">📦</span><span data-zh="两个脚本" data-en="Two scripts">两个脚本</span></h2>
+    <div class="sec-sub" data-zh="互不依赖，按需安装。都只做一件事：把预览里的分页内容变成一份 PDF。"
+         data-en="Independent of each other — install what you need. Both do one thing: turn paginated preview content into a single PDF.">
+      互不依赖，按需安装。都只做一件事：把预览里的分页内容变成一份 PDF。</div>
     <div class="cards">
       <div class="card">
-        <h3><span class="tag script">WebOffice</span><span>预览导出 PDF（PPT/Word 合一）· v1.0.0</span></h3>
-        <p>适用于嵌入阿里云 WebOffice 的预览页，例如高教社统一资源中心的 <code class="inline">/app/preview?previewId=...</code>。直接抓 WebOffice 内部渲染的 SVG 整页，不是截图。</p>
+        <h3><span class="tag script">WebOffice</span><span data-zh="预览导出 PDF（PPT/Word 合一）· v1.0.0" data-en="Preview to PDF (PPT/Word combo) · v1.0.0">预览导出 PDF（PPT/Word 合一）· v1.0.0</span></h3>
+        <p data-zh='适用于嵌入阿里云 WebOffice 的预览页，例如高教社统一资源中心的 <code class="inline">/app/preview?previewId=...</code>。直接抓 WebOffice 内部渲染的 SVG 整页，不是截图。'
+           data-en='Works with pages embedding Alibaba Cloud WebOffice, e.g. HEP <code class="inline">/app/preview?previewId=...</code>. It grabs the full-page SVGs rendered inside WebOffice, not screenshots.'>
+          适用于嵌入阿里云 WebOffice 的预览页，例如高教社统一资源中心的 <code class="inline">/app/preview?previewId=...</code>。直接抓 WebOffice 内部渲染的 SVG 整页，不是截图。</p>
         <ul>
-          <li>PPT（<code class="inline">/office/p/</code>）：自动适配 4:3 与 16:9 宽屏 <code class="inline">viewBox</code></li>
-          <li>Word（<code class="inline">/office/w/</code>）：A4 竖版，按实际渲染页抓取</li>
-          <li>三步流程：滚动加载 → 抓取页面 → 下载 PDF</li>
-          <li>缩略图墙预览确认、自定义文件名、内置 PDF 写出</li>
+          <li data-zh='PPT（<code class="inline">/office/p/</code>）：自动适配 4:3 与 16:9 宽屏 <code class="inline">viewBox</code>'
+              data-en='PPT (<code class="inline">/office/p/</code>): auto-detects 4:3 and 16:9 widescreen <code class="inline">viewBox</code>'
+              >PPT（<code class="inline">/office/p/</code>）：自动适配 4:3 与 16:9 宽屏 <code class="inline">viewBox</code></li>
+          <li data-zh='Word（<code class="inline">/office/w/</code>）：A4 竖版，按实际渲染页抓取'
+              data-en='Word (<code class="inline">/office/w/</code>): portrait A4, grabbed per rendered page'
+              >Word（<code class="inline">/office/w/</code>）：A4 竖版，按实际渲染页抓取</li>
+          <li data-zh="三步流程：滚动加载 → 抓取页面 → 下载 PDF" data-en="Three steps: scroll to load → grab pages → download PDF">三步流程：滚动加载 → 抓取页面 → 下载 PDF</li>
+          <li data-zh="缩略图墙预览确认、自定义文件名、内置 PDF 写出" data-en="Thumbnail-wall preview, custom file name, built-in PDF writer">缩略图墙预览确认、自定义文件名、内置 PDF 写出</li>
         </ul>
       </div>
       <div class="card">
-        <h3><span class="tag ext">通用</span><span>网页预览 PDF 下载 · v1.0.0</span></h3>
-        <p>适用于以「分页大图」形式呈现的课程 / 课件预览页，如超星、学堂在线、xuetangx、各类 <code class="inline">*.edu.cn</code> 页面。</p>
+        <h3><span class="tag ext" data-zh="通用" data-en="Generic">通用</span><span data-zh="网页预览 PDF 下载 · v1.0.0" data-en="Generic Preview PDF Downloader · v1.0.0">网页预览 PDF 下载 · v1.0.0</span></h3>
+        <p data-zh='适用于以「分页大图」形式呈现的课程 / 课件预览页，如超星、学堂在线、xuetangx、各类 <code class="inline">*.edu.cn</code> 页面。'
+           data-en='Works with course / slide preview pages shown as paginated large images, such as Chaoxing, XuetangX, xuetangx and various <code class="inline">*.edu.cn</code> sites.'>
+          适用于以「分页大图」形式呈现的课程 / 课件预览页，如超星、学堂在线、xuetangx、各类 <code class="inline">*.edu.cn</code> 页面。</p>
         <ul>
-          <li>自动滚动预加载、多信号识别图片、失败重试</li>
-          <li>在线预览、自定义文件名、PDF 或原图 ZIP 打包</li>
-          <li>CDN 不可达时自动回退到内置 PDF / ZIP 写出</li>
-          <li>默认严格拦截 302，支持单条 URL 级放行</li>
+          <li data-zh="自动滚动预加载、多信号识别图片、失败重试" data-en="Auto-scroll preloading, multi-signal image detection, retry on failure">自动滚动预加载、多信号识别图片、失败重试</li>
+          <li data-zh="在线预览、自定义文件名、PDF 或原图 ZIP 打包" data-en="Inline preview, custom file name, export as PDF or zip the original images">在线预览、自定义文件名、PDF 或原图 ZIP 打包</li>
+          <li data-zh="CDN 不可达时自动回退到内置 PDF / ZIP 写出" data-en="Falls back to built-in dependency-free PDF / ZIP writer when the CDN is unreachable">CDN 不可达时自动回退到内置 PDF / ZIP 写出</li>
+          <li data-zh="默认严格拦截 302，支持单条 URL 级放行" data-en="Strict 302 blocking by default, with per-URL allowlisting">默认严格拦截 302，支持单条 URL 级放行</li>
         </ul>
       </div>
     </div>
@@ -172,25 +182,28 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 0 44px;colo
 
   <!-- 安装 -->
   <section id="install">
-    <h2 class="sec"><span class="n">🚀</span><span>安装指南</span></h2>
+    <h2 class="sec"><span class="n">🚀</span><span data-zh="安装指南" data-en="Installation">安装指南</span></h2>
     <div class="steps">
-      <div class="step"><div class="no">1</div><div class="body">浏览器安装脚本管理器：<b>Tampermonkey</b>、<b>Violentmonkey</b> 或 <b>ScriptCat（脚本猫）</b> 均可。</div></div>
-      <div class="step"><div class="no">2</div><div class="body">点击下面的 Raw 直链，脚本管理器会自动弹出确认页，点<b>安装</b>。</div></div>
-      <div class="step"><div class="no">3</div><div class="body">以后有新版本，脚本管理器会<b>自动提示更新</b>。装过旧版的话，请用上面的 Raw 直链<b>重装一次</b>；如果列表里出现两条同名脚本，删掉旧的那条即可。</div></div>
+      <div class="step"><div class="no">1</div><div class="body" data-zh='浏览器安装脚本管理器：<b>Tampermonkey</b>、<b>Violentmonkey</b> 或 <b>ScriptCat（脚本猫）</b> 均可。'
+           data-en='Install a userscript manager: <b>Tampermonkey</b>, <b>Violentmonkey</b> or <b>ScriptCat</b>.'>浏览器安装脚本管理器：<b>Tampermonkey</b>、<b>Violentmonkey</b> 或 <b>ScriptCat（脚本猫）</b> 均可。</div></div>
+      <div class="step"><div class="no">2</div><div class="body" data-zh='点击下面的 Raw 直链，脚本管理器会自动弹出确认页，点<b>安装</b>。'
+           data-en='Open a Raw link below — the manager shows a confirm page automatically, then click <b>Install</b>.'>点击下面的 Raw 直链，脚本管理器会自动弹出确认页，点<b>安装</b>。</div></div>
+      <div class="step"><div class="no">3</div><div class="body" data-zh='以后有新版本，脚本管理器会<b>自动提示更新</b>。装过旧版的话，请用上面的 Raw 直链<b>重装一次</b>；如果列表里出现两条同名脚本，删掉旧的那条即可。'
+           data-en='Future versions are <b>detected automatically</b> by the manager. If you installed an older copy, <b>reinstall once</b> from the Raw link above; if two entries appear, delete the old one.'>以后有新版本，脚本管理器会<b>自动提示更新</b>。装过旧版的话，请用上面的 Raw 直链<b>重装一次</b>；如果列表里出现两条同名脚本，删掉旧的那条即可。</div></div>
     </div>
 
     <table class="tbl">
-      <thead><tr><th>脚本</th><th>一键安装（Raw 直链）</th><th>说明</th></tr></thead>
+      <thead><tr><th data-zh="脚本" data-en="Script">脚本</th><th data-zh="一键安装（Raw 直链）" data-en="One-click install (Raw)">一键安装（Raw 直链）</th><th data-zh="说明" data-en="Notes">说明</th></tr></thead>
       <tbody>
         <tr>
-          <td>WebOffice 导出</td>
+          <td data-zh="WebOffice 导出" data-en="WebOffice exporter">WebOffice 导出</td>
           <td><a href="https://raw.githubusercontent.com/CZY1326/preview-pdf-downloader/main/WebOffice-PDF-Exporter.user.js" target="_blank">WebOffice-PDF-Exporter.user.js ↗</a></td>
-          <td>PPT / Word 合一，v1.0.0</td>
+          <td data-zh="PPT / Word 合一，v1.0.0" data-en="PPT / Word combo, v1.0.0">PPT / Word 合一，v1.0.0</td>
         </tr>
         <tr>
-          <td>通用分页图片</td>
+          <td data-zh="通用分页图片" data-en="Generic image preview">通用分页图片</td>
           <td><a href="https://raw.githubusercontent.com/CZY1326/preview-pdf-downloader/main/Preview-PDF-Downloader.user.js" target="_blank">Preview-PDF-Downloader.user.js ↗</a></td>
-          <td>分页大图预览，v1.0.0</td>
+          <td data-zh="分页大图预览，v1.0.0" data-en="Paginated large-image preview, v1.0.0">分页大图预览，v1.0.0</td>
         </tr>
       </tbody>
     </table>
@@ -199,53 +212,90 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 0 44px;colo
 
   <!-- 使用流程 -->
   <section id="usage">
-    <h2 class="sec"><span class="n">🧭</span><span>使用流程（WebOffice）</span></h2>
-    <div class="sec-sub">面板就是这三步，按顺序来就不会缺页。</div>
+    <h2 class="sec"><span class="n">🧭</span><span data-zh="使用流程（WebOffice）" data-en="How to use (WebOffice)">使用流程（WebOffice）</span></h2>
+    <div class="sec-sub" data-zh="面板就是这三步，按顺序来就不会缺页。"
+         data-en="The panel follows these three steps — in order, you will not miss any pages.">
+      面板就是这三步，按顺序来就不会缺页。</div>
     <div class="steps">
-      <div class="step"><div class="no">1</div><div class="body"><b>滚动加载</b>：在预览区把文档从第一页滚到最后一页，让末页等懒加载内容真正渲染出来。PPT 和 Word 都必须做这一步。</div></div>
-      <div class="step"><div class="no">2</div><div class="body"><b>抓取页面</b>：点面板按钮，把已渲染的页抓到缩略图墙；点缩略图可放大确认文字是否正确。</div></div>
-      <div class="step"><div class="no">3</div><div class="body"><b>下载 PDF</b>：填写文件名，确认页数无误后生成。PPT 按原始比例输出横版，Word 按 A4 竖版输出。</div></div>
+      <div class="step"><div class="no">1</div><div class="body" data-zh='<b>滚动加载</b>：在预览区把文档从第一页滚到最后一页，让末页等懒加载内容真正渲染出来。PPT 和 Word 都必须做这一步。'
+           data-en='<b>Scroll to load</b>: scroll from the first to the last page so lazy-rendered pages are ready. Required for both PPT and Word.'><b>滚动加载</b>：在预览区把文档从第一页滚到最后一页，让末页等懒加载内容真正渲染出来。PPT 和 Word 都必须做这一步。</div></div>
+      <div class="step"><div class="no">2</div><div class="body" data-zh='<b>抓取页面</b>：点面板按钮，把已渲染的页抓到缩略图墙；点缩略图可放大确认文字是否正确。'
+           data-en='<b>Grab pages</b>: click the panel button; pages appear in a thumbnail wall you can click to verify the text.'><b>抓取页面</b>：点面板按钮，把已渲染的页抓到缩略图墙；点缩略图可放大确认文字是否正确。</div></div>
+      <div class="step"><div class="no">3</div><div class="body" data-zh='<b>下载 PDF</b>：填写文件名，确认页数无误后生成。PPT 按原始比例输出横版，Word 按 A4 竖版输出。'
+           data-en='<b>Download PDF</b>: set the file name, confirm the page count, then generate. PPT is landscape at its original ratio; Word is portrait A4.'><b>下载 PDF</b>：填写文件名，确认页数无误后生成。PPT 按原始比例输出横版，Word 按 A4 竖版输出。</div></div>
     </div>
-    <div class="callout warn"><span class="ico">⚠️</span><span>如果只识别到首页或 0 页，几乎都是<b>没有先滚完全文</b>或旧版本不认 16:9 宽屏。先滚一遍，再用 v1.0.0 重新抓取。</span></div>
+    <div class="callout warn"><span class="ico">⚠️</span><span data-zh='如果只识别到首页或 0 页，几乎都是<b>没有先滚完全文</b>或旧版本不认 16:9 宽屏。先滚一遍，再用 v1.0.0 重新抓取。'
+         data-en='If only one page or 0 pages are detected, it is almost always <b>not scrolling through the whole document</b>, or an old version that does not recognize 16:9. Scroll once, then grab again with v1.0.0.'>如果只识别到首页或 0 页，几乎都是<b>没有先滚完全文</b>或旧版本不认 16:9 宽屏。先滚一遍，再用 v1.0.0 重新抓取。</span></div>
   </section>
 
   <!-- 支持站点 -->
   <section id="sites">
-    <h2 class="sec"><span class="n">🌐</span><span>适用页面</span></h2>
+    <h2 class="sec"><span class="n">🌐</span><span data-zh="适用页面" data-en="Supported pages">适用页面</span></h2>
     <table class="tbl">
-      <thead><tr><th>页面类型</th><th>示例</th><th>用哪个脚本</th><th>状态</th></tr></thead>
+      <thead><tr><th data-zh="页面类型" data-en="Page type">页面类型</th><th data-zh="示例" data-en="Example">示例</th><th data-zh="用哪个脚本" data-en="Script to use">用哪个脚本</th><th data-zh="状态" data-en="Status">状态</th></tr></thead>
       <tbody>
-        <tr><td>高教社预览</td><td><code class="inline">urc.hep.com.cn/app/preview?previewId=...</code></td><td>WebOffice 导出</td><td><span class="pill ok">已适配</span></td></tr>
-        <tr><td>其他 WebOffice</td><td><code class="inline">*.aliyuncs.com/office/p/</code> 或 <code class="inline">/office/w/</code></td><td>WebOffice 导出</td><td><span class="pill warn">需加主站 @match</span></td></tr>
-        <tr><td>超星 / 学习通</td><td><code class="inline">*.chaoxing.com</code></td><td>通用分页图片</td><td><span class="pill ok">已适配</span></td></tr>
-        <tr><td>学堂在线 / 雨课堂</td><td><code class="inline">*.xuetangx.com</code>、<code class="inline">*.yuketang.cn</code></td><td>通用分页图片</td><td><span class="pill ok">已适配</span></td></tr>
-        <tr><td>高校自有平台</td><td><code class="inline">*.edu.cn</code></td><td>通用分页图片</td><td><span class="pill ok">已适配</span></td></tr>
+        <tr><td data-zh="高教社预览" data-en="HEP preview">高教社预览</td><td><code class="inline">urc.hep.com.cn/app/preview?previewId=...</code></td><td data-zh="WebOffice 导出" data-en="WebOffice exporter">WebOffice 导出</td><td><span class="pill ok" data-zh="已适配" data-en="Supported">已适配</span></td></tr>
+        <tr><td data-zh="其他 WebOffice" data-en="Other WebOffice">其他 WebOffice</td><td><code class="inline">*.aliyuncs.com/office/p/</code> 或 <code class="inline">/office/w/</code></td><td data-zh="WebOffice 导出" data-en="WebOffice exporter">WebOffice 导出</td><td><span class="pill warn" data-zh="需加主站 @match" data-en="Add host @match">需加主站 @match</span></td></tr>
+        <tr><td data-zh="超星 / 学习通" data-en="Chaoxing">超星 / 学习通</td><td><code class="inline">*.chaoxing.com</code></td><td data-zh="通用分页图片" data-en="Generic image script">通用分页图片</td><td><span class="pill ok" data-zh="已适配" data-en="Supported">已适配</span></td></tr>
+        <tr><td data-zh="学堂在线 / 雨课堂" data-en="XuetangX / Yuketang">学堂在线 / 雨课堂</td><td><code class="inline">*.xuetangx.com</code>、<code class="inline">*.yuketang.cn</code></td><td data-zh="通用分页图片" data-en="Generic image script">通用分页图片</td><td><span class="pill ok" data-zh="已适配" data-en="Supported">已适配</span></td></tr>
+        <tr><td data-zh="高校自有平台" data-en="University sites">高校自有平台</td><td><code class="inline">*.edu.cn</code></td><td data-zh="通用分页图片" data-en="Generic image script">通用分页图片</td><td><span class="pill ok" data-zh="已适配" data-en="Supported">已适配</span></td></tr>
       </tbody>
     </table>
   </section>
 
   <!-- FAQ -->
   <section id="faq">
-    <h2 class="sec"><span class="n">💬</span><span>常见问题</span></h2>
+    <h2 class="sec"><span class="n">💬</span><span data-zh="常见问题" data-en="FAQ">常见问题</span></h2>
     <div class="faq">
-      <div class="qa"><div class="q"><span class="mark">Q</span><span>检测到 PPT 但显示 0 页？</span></div>
-        <div class="a">先滚完全文；然后确认版本为 v1.0.0。旧版只认 4:3 的 <b>viewBox="0 0 960 720"</b>，16:9 宽屏会抓 0 页。也可点面板的<b>诊断详情</b>查看实际 viewBox 分布。</div></div>
-      <div class="qa"><div class="q"><span class="mark">Q</span><span>Word 从首页下载只识别一页？</span></div>
-        <div class="a">Word 正文是懒渲染的 SVG。必须从第一页手动滚到最后一页，让每一页都渲染出来，再点「抓取页面」；从末页直接抓只能拿到已渲染的页。</div></div>
-      <div class="qa"><div class="q"><span class="mark">Q</span><span>新版本会自动更新吗？</span></div>
-        <div class="a">脚本已配置自动更新。在<b>从 Raw 直链安装</b>的前提下，只要脚本管理器的「检查更新」开着，以后会自动提示或更新。旧副本需先用 Raw 直链重装一次。</div></div>
-      <div class="qa"><div class="q"><span class="mark">Q</span><span>文件名怎么定？</span></div>
-        <div class="a">在面板「文件名」输入框里填即可，默认取文档标题。Windows 非法字符会自动替换，最终保存为 <b>文件名.pdf</b>，不带时间戳。</div></div>
-      <div class="qa"><div class="q"><span class="mark">Q</span><span>会上传我的文档吗？</span></div>
-        <div class="a">不会。PDF 合成、图片处理全部在本地浏览器完成；不会采集或上传文档内容。唯一外部请求是脚本管理器按更新地址检查新版本。</div></div>
+      <div class="qa"><div class="q"><span class="mark">Q</span><span data-zh="检测到 PPT 但显示 0 页？" data-en="PPT detected but 0 pages?">检测到 PPT 但显示 0 页？</span></div>
+        <div class="a" data-zh='先滚完全文；然后确认版本为 v1.0.0。旧版只认 4:3 的 <b>viewBox="0 0 960 720"</b>，16:9 宽屏会抓 0 页。也可点面板的<b>诊断详情</b>查看实际 viewBox 分布。'
+             data-en='Scroll the whole document first; then confirm the version is v1.0.0. Old versions only recognize 4:3 <b>viewBox="0 0 960 720"</b> and grab 0 pages on 16:9. Use the panel <b>diagnostics</b> to inspect the actual viewBox distribution.'
+             >先滚完全文；然后确认版本为 v1.0.0。旧版只认 4:3 的 <b>viewBox="0 0 960 720"</b>，16:9 宽屏会抓 0 页。也可点面板的<b>诊断详情</b>查看实际 viewBox 分布。</div></div>
+      <div class="qa"><div class="q"><span class="mark">Q</span><span data-zh="Word 从首页下载只识别一页？" data-en="Word shows only one page from the first page?">Word 从首页下载只识别一页？</span></div>
+        <div class="a" data-zh="Word 正文是懒渲染的 SVG。必须从第一页手动滚到最后一页，让每一页都渲染出来，再点「抓取页面」；从末页直接抓只能拿到已渲染的页。"
+             data-en="The Word body is lazily rendered SVG. Scroll manually from the first to the last page so every page is rendered, then click Grab pages; grabbing directly from the last page only picks up what is already rendered."
+             >Word 正文是懒渲染的 SVG。必须从第一页手动滚到最后一页，让每一页都渲染出来，再点「抓取页面」；从末页直接抓只能拿到已渲染的页。</div></div>
+      <div class="qa"><div class="q"><span class="mark">Q</span><span data-zh="新版本会自动更新吗？" data-en="Will new versions update automatically?">新版本会自动更新吗？</span></div>
+        <div class="a" data-zh='脚本已配置自动更新。在<b>从 Raw 直链安装</b>的前提下，只要脚本管理器的「检查更新」开着，以后会自动提示或更新。旧副本需先用 Raw 直链重装一次。'
+             data-en='Auto-update is configured. When <b>installed from a Raw link</b>, the manager will prompt or update automatically as long as check-for-updates is enabled. Older copies need one reinstall from the Raw link.'
+             >脚本已配置自动更新。在<b>从 Raw 直链安装</b>的前提下，只要脚本管理器的「检查更新」开着，以后会自动提示或更新。旧副本需先用 Raw 直链重装一次。</div></div>
+      <div class="qa"><div class="q"><span class="mark">Q</span><span data-zh="文件名怎么定？" data-en="How is the file named?">文件名怎么定？</span></div>
+        <div class="a" data-zh='在面板「文件名」输入框里填即可，默认取文档标题。Windows 非法字符会自动替换，最终保存为 <b>文件名.pdf</b>，不带时间戳。'
+             data-en='Set it in the panel File name field (defaults to the document title). Windows-illegal characters are filtered; the result is <b>file name.pdf</b> with no timestamp.'
+             >在面板「文件名」输入框里填即可，默认取文档标题。Windows 非法字符会自动替换，最终保存为 <b>文件名.pdf</b>，不带时间戳。</div></div>
+      <div class="qa"><div class="q"><span class="mark">Q</span><span data-zh="会上传我的文档吗？" data-en="Is my document uploaded?">会上传我的文档吗？</span></div>
+        <div class="a" data-zh="不会。PDF 合成、图片处理全部在本地浏览器完成；不会采集或上传文档内容。唯一外部请求是脚本管理器按更新地址检查新版本。"
+             data-en="No. PDF composition and image processing happen entirely in your browser; document content is never collected or uploaded. The only external request is the manager checking the update URL."
+             >不会。PDF 合成、图片处理全部在本地浏览器完成；不会采集或上传文档内容。唯一外部请求是脚本管理器按更新地址检查新版本。</div></div>
     </div>
   </section>
 
 </div>
 
 <footer>
-  仅供学习交流与技术演示使用，请遵守当地法律法规及各平台服务条款 · <a href="https://github.com/CZY1326/preview-pdf-downloader" target="_blank">GitHub 仓库 ↗</a> · © 2026 CZY1326
+  <span data-zh="仅供学习交流与技术演示使用，请遵守当地法律法规及各平台服务条款 · "
+        data-en="For learning and technical demonstration only; comply with local laws and platform terms · ">仅供学习交流与技术演示使用，请遵守当地法律法规及各平台服务条款 · </span><a href="https://github.com/CZY1326/preview-pdf-downloader" target="_blank">GitHub ↗</a> · © 2026 CZY1326
 </footer>
+
+<script>
+(function(){
+  var btn=document.getElementById('langBtn');
+  var cur=localStorage.getItem('ppd-lang')||'zh';
+  var titles={zh:'Preview PDF Exporter · 网页预览 PDF 导出中枢',en:'Preview PDF Exporter · Web Preview to PDF Hub'};
+  function apply(lang){
+    document.querySelectorAll('[data-zh]').forEach(function(el){
+      var v=el.getAttribute(lang==='zh'?'data-zh':'data-en');
+      if(v!=null) el.innerHTML=v;
+    });
+    document.documentElement.lang=lang==='zh'?'zh-CN':'en';
+    document.title=titles[lang];
+    btn.textContent=lang==='zh'?'EN':'中文';
+    localStorage.setItem('ppd-lang',lang);
+  }
+  btn.addEventListener('click',function(){cur=cur==='zh'?'en':'zh';apply(cur);});
+  apply(cur);
+})();
+</script>
 
 </body>
 </html>
