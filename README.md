@@ -24,7 +24,7 @@
 
 ## 安装
 
-1. 浏览器安装 Tampermonkey（或 Violentmonkey / 脚本猫）
+1. 浏览器安装脚本管理器：Tampermonkey、Violentmonkey 或 ScriptCat（脚本猫）均可
 2. 一键安装：点击下面的 Raw 直链 → 脚本管理器自动弹出确认页 → 点「安装」即可
 
    | 脚本 | 一键安装（Raw 直链） | 仓库文件页 |
@@ -33,6 +33,7 @@
    | 通用网页预览 PDF 下载 | [Preview-PDF-Downloader.user.js](https://raw.githubusercontent.com/CZY1326/preview-pdf-downloader/main/Preview-PDF-Downloader.user.js) | [查看文件](https://github.com/CZY1326/preview-pdf-downloader/blob/main/Preview-PDF-Downloader.user.js) |
 
    - 也可以打开仓库文件页，点右上角 **Raw** 打开原始内容 → 确认安装
+   - ScriptCat（脚本猫）：点上面的 Raw 直链同样会弹出安装页；若网络打不开 Raw，可在脚本猫面板用「导入」粘贴直链，或直接导入本地的 `.user.js` 文件
    - 上表中的 `*.user.js` 是安装入口，与中文同名脚本内容完全一致（中文名文件保留作备份对照）
 3. 打开预览页，等待面板出现，按面板提示操作
 
