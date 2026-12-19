@@ -2,7 +2,7 @@
 
 两个 Tampermonkey（油猴）用户脚本，用于把网页预览中的分页内容导出为 PDF。互不依赖，按需安装。
 
-## 脚本一：WebOffice 预览导出 PDF（PPT/Word 合一）v2.2.4
+## 脚本一：WebOffice 预览导出 PDF（PPT/Word 合一）v2.2.5
 
 - 文件：`WebOffice预览导出PDF.user.js`（一键安装入口：`WebOffice-PDF-Exporter.user.js`）
 - 适用：嵌入阿里云 WebOffice 的预览页，例如高教社统一资源中心的 `/app/preview?previewId=...`
@@ -16,7 +16,7 @@
 - 特性：零依赖内置 PDF 写出（JPEG 直嵌）、图片等比居中不拉伸、Windows 安全文件名、写入失败页上报、面板「诊断详情」按钮
 - 其他站点若也用 WebOffice，在脚本头部 `@match` 加上该主站域名即可（iframe 的 `*.aliyuncs.com` 规则已覆盖）
 
-## 脚本二：网页预览 PDF 下载 v2.0.2
+## 脚本二：网页预览 PDF 下载 v2.0.3
 
 - 文件：`预览PDF只读图片下载2.0.0.js`（一键安装入口：`Preview-PDF-Downloader.user.js`）
 - 适用：以分页图片形式呈现的通用课程/课件预览页（如超星、学堂在线、xuetangx 等）
@@ -49,5 +49,7 @@
 
 ## 说明
 
+- 项目主页（GitHub Pages）：https://czy1326.github.io/preview-pdf-downloader/
+- 两个脚本的 `@namespace` 已改为 `https://github.com/CZY1326/preview-pdf-downloader`（原为默认的 `http://tampermonkey.net/`）。管理器会把它当成独立脚本，重装后如出现两条，删掉旧副本即可。
 - 两个脚本针对的页面结构不同：前者抓 WebOffice 内部渲染的 SVG 整页，后者扫页面中的分页大图。
 - 如果面板显示「未识别」，可点「诊断详情」查看 iframe 内的 `svg/canvas/img/text` 数量与 `viewBox` 分布，便于判断是否换了渲染引擎。
